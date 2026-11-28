@@ -179,6 +179,28 @@ def check_comparison(page, workspace):
     expect(stage).to_have_attribute("data-layout", "pair")
 
 
+def check_source_width(workspace, expected_columns):
+    panel = workspace.locator("[data-origin-notes]")
+    expect(panel).to_have_attribute("open", "")
+    expect(panel.get_by_role("link", name="BoneHub, Alavi and Asseln")).to_be_visible()
+    layout = panel.evaluate("""panel => {
+        const bounds = panel.getBoundingClientRect();
+        const style = getComputedStyle(panel);
+        const contentRight = bounds.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+        const notes = [...panel.querySelectorAll("p")].filter(p => p.getClientRects().length);
+        const rects = notes.map(p => p.getBoundingClientRect());
+        return {
+            columns: new Set(rects.map(r => Math.round(r.left))).size,
+            rightGap: contentRight - Math.max(...rects.map(r => r.right)),
+            outsideGap: Math.max(bounds.left, document.documentElement.clientWidth - bounds.right),
+            overflow: panel.scrollWidth - panel.clientWidth
+        };
+    }""")
+    assert layout["columns"] == expected_columns, layout
+    assert abs(layout["rightGap"]) < 2 and layout["outsideGap"] <= 49, layout
+    assert layout["overflow"] <= 1, layout
+
+
 def check_workspaces(page, *, exhaustive):
     workspace = page.frame_locator('iframe[title*="interactive anatomy and pregnancy"]')
 
@@ -267,7 +289,7 @@ def check_workspaces(page, *, exhaustive):
     by_data("level").select_option("L6")
     expect(by_data("scene")).to_have_attribute("aria-label", re.compile("L6 section"))
     by_data("open-sources").click()
-    expect(by_data("origin-notes")).to_have_attribute("open", "")
+    check_source_width(workspace, 2 if exhaustive else 1)
     by_data("anatomy-button").click()
     expect(planes).to_have_attribute("open", "")
     expect(sagittal).to_be_checked()
@@ -275,6 +297,10 @@ def check_workspaces(page, *, exhaustive):
     expect(by_data("case-title")).to_have_text("Focal lumbar disc herniation")
     overflow = workspace.locator("html").evaluate("e => e.scrollWidth - e.clientWidth")
     assert overflow <= 2, f"Workspace overflows the viewport by {overflow} pixels"
+    if exhaustive:
+        page.set_viewport_size({"width": 1850, "height": 930})
+        by_data("open-sources").click()
+        check_source_width(workspace, 3)
 
 
 def main():
