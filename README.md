@@ -1,10 +1,10 @@
-# Skeletal Atlas
+# jananī
 
 An interactive Streamlit workspace for teaching musculoskeletal anatomy and pregnancy biomechanics. Browse 33 representative conditions in nine regions, explore 143 CT-derived skeletal surfaces, or compare pregnancy postures from weeks 9 to 37.
 
-[Open the live simulator](https://skeletal-atlas.streamlit.app/)
+[Open the live simulator](https://janani.streamlit.app/)
 
-![Skeletal Atlas showing the reference anatomy beside a thoracic scoliosis example](docs/workspace.webp)
+![jananī showing the reference anatomy beside a thoracic scoliosis example](docs/workspace.webp)
 
 ## Explore
 

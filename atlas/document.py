@@ -5,6 +5,8 @@ from html import escape
 import json
 from pathlib import Path
 
+from . import APP_NAME
+
 ROOT = Path(__file__).resolve().parent
 MODULES = (
     "inflate", "gestation", "model", "pose", "render", "section", "guides", "explorer",
@@ -40,13 +42,19 @@ def render_document():
     data["geometry"] = base64.b64encode((ROOT / "data/skeleton.deflate").read_bytes()).decode("ascii")
     # JSON cannot close the data element, even when a future reference includes HTML.
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    layout = read("ui/workspace.html").replace("__CASE_INDEX__", case_index(cases)).replace("__CASE_COUNT__", str(len(cases)))
+    layout = (
+        read("ui/workspace.html")
+        .replace("__APP_NAME__", escape(APP_NAME))
+        .replace("__CASE_INDEX__", case_index(cases))
+        .replace("__CASE_COUNT__", str(len(cases)))
+    )
     font = base64.b64encode((ROOT / "assets/dm-sans-latin.woff2").read_bytes()).decode("ascii")
     theme = read("ui/workstation.css").replace("__FONT_DATA__",font)
     code = "\n".join(read(f"engine/{module}.js") for module in MODULES)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Skeletal Atlas</title>'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{escape(APP_NAME)}</title>'
         '<style>' + read("ui/layout.css") + '\n' + theme + '</style></head><body>'
         + read("assets/icons.svg") + layout + '<script type="application/json" id="atlas-data">'
         + payload + '</script><script>(()=>{"use strict";\n'

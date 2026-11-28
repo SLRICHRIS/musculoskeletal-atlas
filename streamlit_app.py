@@ -2,11 +2,12 @@ from pathlib import Path
 
 import streamlit as st
 
+from atlas import APP_NAME
 from atlas.document import render_document
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(
-    page_title="Skeletal Atlas · Musculoskeletal simulation",
+    page_title=f"{APP_NAME} · Musculoskeletal simulation",
     page_icon=str(ROOT / "atlas/assets/mark.png"),
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -22,4 +23,4 @@ st.html("""
 [data-testid="stVerticalBlock"] {gap: 0;}
 </style>
 """)
-st.iframe(render_document(), height="content", alt="Skeletal Atlas interactive anatomy and pregnancy workspace")
+st.iframe(render_document(), height="content", alt=f"{APP_NAME} interactive anatomy and pregnancy workspace")

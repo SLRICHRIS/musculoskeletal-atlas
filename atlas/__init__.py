@@ -1,1 +1,3 @@
-"""Browser-based anatomy workspace for the Skeletal Atlas Streamlit app."""
+"""Interactive musculoskeletal anatomy and pregnancy simulator."""
+
+APP_NAME = "jananī"
