@@ -17,7 +17,7 @@ st.html("""
 [data-testid="stMainBlockContainer"] {max-width: 100%; padding: 0 0 1.5rem;}
 [data-testid="stHeader"], [data-testid="stToolbar"] {height: 2.5rem; min-height: 2.5rem;}
 [data-testid="stHeader"] {background: #f6f8f7;}
-[data-testid="stMain"] {top: 2.5rem; height: calc(100% - 2.5rem);}
+[data-testid="stMain"] {position: absolute; inset: 2.5rem 0 0; height: auto;}
 [data-testid="stAppViewContainer"], [data-testid="stApp"] {background: #f6f8f7;}
 [data-testid="stVerticalBlock"] {gap: 0;}
 </style>
