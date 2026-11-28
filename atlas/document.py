@@ -1,6 +1,5 @@
 """Assemble trusted, local simulator assets into one Streamlit iframe document."""
 import base64
-from functools import lru_cache
 from html import escape
 import json
 from pathlib import Path
@@ -55,8 +54,8 @@ def case_index(cases):
     return "\n".join(sections)
 
 
-@lru_cache(maxsize=1)
 def render_document():
+    """Read the active assets for this page load, including stylesheet-only releases."""
     cases = json.loads(read("data/conditions.json"))
     data = {name: json.loads(read(f"data/{name}.json")) for name in ("skeleton", "joints", "calibration")}
     data["conditions"] = cases

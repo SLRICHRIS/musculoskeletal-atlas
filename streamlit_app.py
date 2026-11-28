@@ -23,4 +23,5 @@ st.html("""
 [data-testid="stVerticalBlock"] {gap: 0;}
 </style>
 """)
+# Each page load reads the deployed assets. Interactive redraws happen inside the iframe.
 st.iframe(render_document(), height="content", alt=f"{APP_NAME} interactive anatomy and pregnancy workspace")

@@ -18,7 +18,7 @@ flowchart TD
     H --> I
 ```
 
-1. Python reads the case records, creates the searchable case directory and assembles the styles, scripts and data payload. It embeds the compressed mesh and both typefaces as base64. The assembled document is cached per Python process.
+1. Python reads the case records, creates the searchable case directory and assembles the styles, scripts and data payload. It embeds the compressed mesh and both typefaces as base64. Each new page load reads the current assets, so an HTML or stylesheet update reaches new sessions in the same Python process.
 2. In the iframe, the bundled decoder expands the raw DEFLATE mesh. The anatomy loader reconstructs vertex positions and face indices, computes normals and bounds, and indexes the surfaces by identifier.
 3. A case selection, slider change or pointer gesture updates browser state. The active workspace schedules a redraw using `requestAnimationFrame`. Reference and example views share the selected posture and camera when the comparison calls for matched views.
 4. The renderer projects surfaces onto the canvas and resolves depth. It also retains surface IDs for hit testing. Tissue schematics have their own 2D drawing routines. Text labels, numerical readouts and controls remain accessible as HTML.

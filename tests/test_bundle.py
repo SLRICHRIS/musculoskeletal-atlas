@@ -4,8 +4,12 @@ import base64
 from collections import Counter
 from html.parser import HTMLParser
 import json
+from pathlib import Path
 import re
+import shutil
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 import zlib
 
@@ -99,6 +103,17 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(probe.case_buttons, [case_id for group in groups.values() for case_id in group])
         packed = (ROOT / "data/skeleton.deflate").read_bytes()
         self.assertEqual(base64.b64decode(payload["geometry"], validate=True), packed)
+
+    def test_next_document_reads_a_changed_stylesheet(self):
+        marker = "/* updated source panel */"
+        with TemporaryDirectory() as directory:
+            bundle = Path(directory) / "atlas"
+            shutil.copytree(ROOT, bundle)
+            with patch("atlas.document.ROOT", bundle):
+                self.assertFalse(marker in render_document())
+                with (bundle / "ui/workstation.css").open("a", encoding="utf-8") as stylesheet:
+                    stylesheet.write("\n" + marker)
+                self.assertTrue(marker in render_document(), "New page received the previous stylesheet")
 
     def test_mesh_boundaries_and_decoded_triangle_indices(self):
         manifest = load_data("skeleton.json")
