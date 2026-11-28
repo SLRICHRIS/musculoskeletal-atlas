@@ -1,0 +1,25 @@
+from pathlib import Path
+
+import streamlit as st
+
+from atlas.document import render_document
+
+ROOT = Path(__file__).resolve().parent
+st.set_page_config(
+    page_title="Skeletal Atlas · Musculoskeletal simulation",
+    page_icon=str(ROOT / "atlas/assets/mark.png"),
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+# Keep Streamlit's controls available while giving the 3D workspace the full page width.
+st.html("""
+<style>
+[data-testid="stMainBlockContainer"] {max-width: 100%; padding: 0 0 1.5rem;}
+[data-testid="stHeader"], [data-testid="stToolbar"] {height: 2.5rem; min-height: 2.5rem;}
+[data-testid="stHeader"] {background: #f6f8f7;}
+[data-testid="stMain"] {top: 2.5rem; height: calc(100% - 2.5rem);}
+[data-testid="stAppViewContainer"], [data-testid="stApp"] {background: #f6f8f7;}
+[data-testid="stVerticalBlock"] {gap: 0;}
+</style>
+""")
+st.iframe(render_document(), height="content", alt="Skeletal Atlas interactive anatomy and pregnancy workspace")

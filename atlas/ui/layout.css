@@ -1,0 +1,163 @@
+
+#skeletal-atlas {width:100%; position:relative; container:mslab / inline-size;}
+#skeletal-atlas [hidden],#skeletal-atlas[data-mode="skeleton"] .fs-preg-note {display:none!important;}
+#skeletal-atlas .fs-switch {display:flex;gap:5px;flex-wrap:wrap;margin-block:0 14px;}
+#skeletal-atlas .fs-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,.75fr);gap:8px 13px;align-items:end;margin-block:0 13px;}
+#skeletal-atlas .fs-field {display:grid;gap:3px;min-width:0;}
+#skeletal-atlas .fs-views {display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+#skeletal-atlas .fs-views figure {margin:0;min-width:0;}
+#skeletal-atlas .fs-views figcaption {font-weight:500;text-align:center;min-height:1.5em;}
+#skeletal-atlas .fs-canvas {display:block;width:100%;height:clamp(430px,62cqw,560px);touch-action:pan-y;user-select:none;cursor:grab;}
+#skeletal-atlas .fs-canvas:active {cursor:grabbing;}
+#skeletal-atlas .fs-caption {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-block:4px 9px;}
+#skeletal-atlas .fs-reach-note {text-align:center;margin-block:4px 0;}
+#skeletal-atlas [data-preg-panel][data-frame="whole"] .ms-scene {height:clamp(450px,61cqw,550px);}
+@container mslab (max-width:520px) {
+  #skeletal-atlas .fs-fields {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;}
+  #skeletal-atlas .fs-field:nth-child(2) {grid-area:2/1/3/3;}
+  #skeletal-atlas .fs-views {gap:4px;}
+  #skeletal-atlas .fs-canvas {height:clamp(290px,105cqw,420px);}
+  #skeletal-atlas .fs-views figcaption {overflow-wrap:anywhere;}
+  #skeletal-atlas [data-preg-panel][data-frame="whole"] .ms-scene {height:425px;}
+}
+#skeletal-atlas h2 {margin:0 90px 12px 0;}
+#skeletal-atlas h3 {margin:0;}
+#skeletal-atlas strong {font-weight:500;}
+#skeletal-atlas .ms-timebar,#skeletal-atlas .ms-section-top,#skeletal-atlas .ms-pin-line,#skeletal-atlas .ms-field {display:flex;align-items:center;gap:9px;}
+#skeletal-atlas .ms-timebar {justify-content:space-between;}
+#skeletal-atlas .ms-timebar label {font-weight:500;}
+#skeletal-atlas .ms-timebar label strong {margin-inline-start:3px;}
+#skeletal-atlas .ms-timeline {margin-block-end:12px;}
+#skeletal-atlas .ms-timeline input {display:block;width:100%;}
+#skeletal-atlas .ms-ticks {position:relative;height:1.4em;margin-inline:9px;}
+#skeletal-atlas .ms-ticks span {position:absolute;top:0;}
+#skeletal-atlas .ms-ticks span:nth-child(2) {left:42.86%;transform:translateX(-50%);}
+#skeletal-atlas .ms-ticks span:nth-child(3) {left:67.86%;transform:translateX(-50%);}
+#skeletal-atlas .ms-ticks span:last-child {right:0;}
+#skeletal-atlas .ms-modes,#skeletal-atlas .ms-checks {display:flex; flex-wrap:wrap;align-items:center;gap:8px 18px;}
+#skeletal-atlas .ms-modes {margin-block:2px 12px;}
+#skeletal-atlas .ms-surfaces {display:grid;grid-template-columns:minmax(0,1.72fr) minmax(235px,1fr);column-gap:23px;align-items:start;}
+#skeletal-atlas .ms-main,#skeletal-atlas .ms-analysis {min-width:0;}
+#skeletal-atlas .ms-main {display:flex;flex-direction:column;}
+#skeletal-atlas .ms-scene {display:block;width:100%;height:clamp(360px,54cqw,480px);touch-action:pan-y;user-select:none;cursor:grab;}
+#skeletal-atlas .ms-scene:active {cursor:grabbing;}
+#skeletal-atlas .ms-section-top {display:grid;grid-template-columns:minmax(0,1fr) 4.8rem;}
+#skeletal-atlas [data-section] {display:block;width:100%;height:clamp(152px,22cqw,194px);}
+#skeletal-atlas .ms-section-note {text-align:center;}
+#skeletal-atlas .ms-slice-slider {margin-top:5px;}
+#skeletal-atlas .ms-analysis hr {margin-block:10px;}
+#skeletal-atlas .ms-gauge {display:flex;align-items:baseline;gap:6px;margin-block:3px;}
+#skeletal-atlas .ms-gauge strong {font-variant-numeric:tabular-nums;}
+#skeletal-atlas .ms-table {width:100%;margin:0;}
+#skeletal-atlas .ms-table :is(th,td):not(:first-child) {text-align:right;font-variant-numeric:tabular-nums;}
+#skeletal-atlas .ms-pin-line {justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-top:7px;}
+#skeletal-atlas .ms-legend {display:flex;justify-content:center;gap:4px 12px;flex-wrap:wrap;}
+#skeletal-atlas .ms-legend span {display:inline-flex;align-items:center;gap:5px;}
+#skeletal-atlas .ms-legend [hidden] {display:none;}
+#skeletal-atlas .ms-plane-key {width:14px;height:5px;border:1px dashed var(--foreground);transform:skewX(-22deg);}
+#skeletal-atlas .ms-ref-key {width:14px;border-top:1px dashed var(--muted-foreground);}
+#skeletal-atlas .ms-envelope-key {width:12px;height:6px;background:color-mix(in srgb,var(--viz-series-6) 58%,transparent);}
+#skeletal-atlas .ms-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px;margin-block:16px 7px;}
+#skeletal-atlas .ms-reach {grid-column:1/-1;}
+#skeletal-atlas .ms-reach:has(:disabled) {color:var(--muted-foreground);}
+#skeletal-atlas .ms-slider {display:block;min-width:0;}
+#skeletal-atlas .ms-slider>span {display:flex;justify-content:space-between;gap:6px;}
+#skeletal-atlas .ms-slider input {display:block;width:100%;}
+#skeletal-atlas .ms-slider output {font-weight:500;}
+#skeletal-atlas .ms-details {margin-top:6px;}
+#skeletal-atlas .ms-details summary {width:fit-content;}
+#skeletal-atlas .ms-details p {margin-block:7px;}
+#skeletal-atlas .ms-measures {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px;margin:8px 0;}
+#skeletal-atlas .ms-measures div {display:flex;justify-content:space-between;gap:8px;}
+#skeletal-atlas .ms-measures dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;}
+#skeletal-atlas [data-probe] {position:absolute;visibility:hidden;pointer-events:none;}
+@container mslab (max-width:640px) {
+  #skeletal-atlas .ms-surfaces {grid-template-columns:1fr;gap:14px;}
+  #skeletal-atlas .ms-analysis {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:16px;}
+  #skeletal-atlas .ms-analysis .ms-section-top {grid-area:1/1;}
+  #skeletal-atlas [data-section] {grid-area:2/1/5;}
+  #skeletal-atlas .ms-section-note {grid-area:5/1;}
+  #skeletal-atlas .ms-slice-slider {grid-area:6/1;}
+  #skeletal-atlas .ms-analysis hr {display:none;}
+  #skeletal-atlas .ms-analysis>h3 {grid-area:1/2;align-self:center;}
+  #skeletal-atlas .ms-gauge {grid-area:2/2;}
+  #skeletal-atlas .ms-table {grid-area:3/2;}
+  #skeletal-atlas .ms-pin-line {grid-area:4/2/6;}
+}
+@container mslab (max-width:470px) {
+  #skeletal-atlas .ms-controls,#skeletal-atlas .ms-measures {grid-template-columns:1fr;gap:2px;}
+  #skeletal-atlas .ms-analysis {display:block;}
+  #skeletal-atlas .ms-analysis hr {display:block;}
+  #skeletal-atlas [data-section] {height:178px;}
+  #skeletal-atlas .ms-scene {height:350px;}
+  #skeletal-atlas .ms-modes {display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;}
+  #skeletal-atlas .ms-field {display:grid;grid-template-columns:minmax(0,1fr);gap:3px;}
+  #skeletal-atlas .ms-table :is(td,th) {white-space:normal;}
+}
+@media (max-width:500px) {
+  #skeletal-atlas {display:flex;flex-direction:column;}
+  #skeletal-atlas .ms-surfaces {display:contents;}
+  #skeletal-atlas h2 {order:0;}
+  #skeletal-atlas .ms-timeline {order:1;}
+  #skeletal-atlas .ms-modes {order:2;}
+  #skeletal-atlas .ms-main {order:3;}
+  #skeletal-atlas .ms-controls {order:4;}
+  #skeletal-atlas .ms-analysis {order:5;margin-top:8px;}
+  #skeletal-atlas .ms-details {order:6;}
+}
+#skeletal-atlas .pa-tools,#skeletal-atlas .pa-checks {display:flex;flex-wrap:wrap;align-items:center;gap:5px 20px;}
+#skeletal-atlas .pa-key {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:8px 0 13px;}
+#skeletal-atlas .pa-item {display:flex;align-items:flex-start;gap:7px;}
+#skeletal-atlas .pa-item strong,#skeletal-atlas .pa-item span {display:block;}
+#skeletal-atlas .pa-item i {flex:none;width:13px;height:8px;margin-top:.4em;border:1px solid var(--pa-colour);background:color-mix(in srgb,var(--pa-colour) 18%,transparent);transform:skewX(-16deg);}
+#skeletal-atlas .pa-sagittal {--pa-colour:var(--viz-series-1);}
+#skeletal-atlas .pa-frontal {--pa-colour:var(--viz-series-5);}
+#skeletal-atlas .pa-transverse {--pa-colour:var(--viz-series-3);}
+#skeletal-atlas[data-axes-only="true"] .pa-item i {height:1px;margin-top:.7em;transform:none;border:0;background:var(--pa-colour);}
+#skeletal-atlas .pa-selected {margin:7px 0 13px;}
+#skeletal-atlas .pa-motion {display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;margin:2px 0 12px;}
+#skeletal-atlas .pa-motion label {flex:1 1 190px;max-width:420px;}
+@container mslab (max-width:560px) {
+  #skeletal-atlas .pa-key {grid-template-columns:1fr;}
+  #skeletal-atlas .pa-item>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;}
+  #skeletal-atlas[data-guides-active="true"] .fs-views {grid-template-columns:minmax(0,1fr);gap:13px;}
+  #skeletal-atlas[data-guides-active="true"] .fs-canvas {height:clamp(325px,101cqw,435px);}
+  #skeletal-atlas[data-guides-active="true"] .fs-views figure:nth-child(2) .fs-canvas {height:clamp(260px,74cqw,355px);}
+}
+@container mslab (max-width:360px) {
+  #skeletal-atlas .fs-fields {grid-template-columns:minmax(0,1fr);}
+  #skeletal-atlas .fs-field:nth-child(2) {grid-area:auto;}
+  #skeletal-atlas .fs-fields .fs-field {grid-template-columns:5em minmax(0,1fr);align-items:center;}
+}
+#skeletal-atlas[data-mode="conditions"] :is(.pa-tools,.pa-key,.pa-selected,.fs-preg-note) {display:none!important;}
+#skeletal-atlas .cx-directory {margin-block:7px 14px;}
+#skeletal-atlas .cx-directory summary {width:fit-content;font-weight:500;}
+#skeletal-atlas .cx-browse-tools {display:flex;flex-wrap:wrap;align-items:end;gap:6px 14px;margin:8px 0 12px;}
+#skeletal-atlas .cx-browse-tools label {width:min(100%,270px);}
+#skeletal-atlas .cx-browse-tools span[data-case-count] {align-self:center;}
+#skeletal-atlas .cx-index {columns:245px 3;column-gap:16px;}
+#skeletal-atlas .cx-index section {break-inside:avoid;display:flex;flex-direction:column;align-items:start;row-gap:2px;padding-bottom:11px;}
+#skeletal-atlas .cx-index section h3 {margin-bottom:4px;}
+#skeletal-atlas .cx-description {margin:10px 0 12px;}
+#skeletal-atlas .cx-toolbar {display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 12px;}
+#skeletal-atlas .cx-toolbar label {min-width:0;flex:1 1 125px;max-width:260px;}
+#skeletal-atlas .cx-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-block:12px 3px;}
+#skeletal-atlas .cx-panels figure {min-width:0;margin:0;}
+#skeletal-atlas .cx-panels figcaption {text-align:center;font-weight:500;min-height:1.5em;}
+#skeletal-atlas .cx-view {display:block;width:100%;height:clamp(280px,42cqw,405px);touch-action:pan-y;}
+#skeletal-atlas [data-case-panel][data-image="3d"] .cx-view {cursor:grab;}
+#skeletal-atlas [data-case-panel][data-image="3d"] .cx-view:active {cursor:grabbing;}
+#skeletal-atlas .cx-legend {display:flex;flex-wrap:wrap;gap:3px 14px;justify-content:center;align-items:center;}
+#skeletal-atlas .cx-legend span {display:inline-flex;align-items:center;gap:4px;}
+#skeletal-atlas .cx-legend i {display:inline-block;height:7px;width:13px;background:var(--swatch);}
+#skeletal-atlas .cx-morph,#skeletal-atlas .cx-week,#skeletal-atlas .cx-map {display:flex;align-items:center;flex-wrap:wrap;gap:5px 15px;margin-block:11px 6px;}
+#skeletal-atlas .cx-morph label,#skeletal-atlas .cx-week label {flex:1 1 215px;max-width:520px;}
+#skeletal-atlas .cx-note {margin-block:5px 7px;}
+@container mslab (max-width:530px) {
+ #skeletal-atlas .cx-toolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+ #skeletal-atlas .cx-toolbar label {max-width:none;}
+ #skeletal-atlas .cx-panels {gap:7px;}
+ #skeletal-atlas .cx-view {height:clamp(220px,68cqw,330px);}
+ #skeletal-atlas [data-case-panel][data-image="diagram"] .cx-panels {grid-template-columns:minmax(0,1fr);}
+ #skeletal-atlas [data-case-panel][data-image="diagram"] .cx-view {height:clamp(230px,72cqw,310px);}
+}

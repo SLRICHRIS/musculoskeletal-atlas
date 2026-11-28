@@ -1,0 +1,4 @@
+* text=auto
+*.deflate binary
+*.woff2 binary
+*.png binary

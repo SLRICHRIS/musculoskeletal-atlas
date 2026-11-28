@@ -1,0 +1,226 @@
+<section id="skeletal-atlas" aria-label="Musculoskeletal conditions, female skeleton and pregnancy" data-mode="conditions" data-guides-active="true">
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bone"></use></svg></span><span>Skeletal Atlas</span></div>
+  <nav class="fs-switch" aria-label="Simulation workspace">
+    <button type="button" class="nav-mode" data-cases-button aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><span>Conditions</span><span class="mode-count">__CASE_COUNT__</span></button>
+    <button type="button" class="nav-mode" data-anatomy-button aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-person-standing"></use></svg><span>Female skeleton</span></button>
+    <button type="button" class="nav-mode" data-preg-button aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg><span>Pregnancy lab</span></button>
+  </nav>
+  <button class="source-shortcut" type="button" data-open-sources><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg><span>Sources</span></button>
+</header>
+<main class="work-area">
+<div data-case-panel class="case-workspace">
+  <aside class="case-rail" aria-label="Condition library">
+    <details class="cx-directory" data-case-directory open>
+      <summary data-case-summary><span class="rail-label"><svg class="icon" aria-hidden="true"><use href="#i-library"></use></svg> Case library</span><span class="library-total">__CASE_COUNT__</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+      <div class="rail-tools">
+        <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input data-case-search type="search" placeholder="Search conditions" aria-label="Search all conditions" autocomplete="off"></label>
+        <label class="region-label"><span>Region</span><select aria-label="Condition region" data-case-region></select></label>
+        <div class="search-status"><span data-case-count aria-live="polite"></span><button type="button" data-case-clear hidden>Show all</button></div>
+      </div>
+      <div class="cx-index" data-case-index>__CASE_INDEX__</div>
+      <p class="empty-search" data-case-empty hidden>No matching conditions. Try another name or region.</p>
+    </details>
+  </aside>
+  <article class="case-main">
+    <div class="case-heading">
+      <div><div class="breadcrumb"><span>Conditions</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span data-case-group>Spine · alignment</span></div>
+        <h1 data-case-title>Thoracic scoliosis</h1></div>
+      <button class="quiet-action" type="button" data-focus-mode aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-maximize-2"></use></svg><span data-focus-label>Focus view</span></button>
+    </div>
+    <p class="cx-description" data-case-description></p>
+    <div class="comparison-stage">
+    <div class="cx-panels">
+      <figure><figcaption data-case-reference-title>Reference</figcaption><canvas class="cx-view" data-case-baseline role="img" aria-label="Reference anatomy for the selected condition"></canvas></figure>
+      <figure><figcaption data-case-caption>Condition example</figcaption><canvas class="cx-view" data-case-example role="img" aria-label="Selected condition compared with reference anatomy"></canvas></figure>
+    </div>
+    <div class="cx-legend text-small" data-case-legend></div>
+    </div>
+    <div class="case-console">
+    <div class="cx-morph" data-case-morph>
+      <label class="ms-slider"><span><span data-case-control>Model change</span><output class="tabular-nums" data-case-value></output></span><input class="form-range" type="range" min="0" max="100" step="1" value="100" data-case-amount aria-label="Blend from reference to the selected example"></label>
+      <button type="button" class="btn btn-primary" data-case-play>Play comparison</button>
+    </div>
+    <div class="cx-map" data-case-map hidden>
+      <label class="ms-field"><span>Symptom location</span><select class="form-select" data-case-sites aria-label="Pelvic girdle pain location"><option value="both">Front and back</option><option value="front">Front of pelvis</option><option value="back">Back of pelvis</option></select></label>
+    </div>
+    <div class="cx-toolbar">
+      <label class="fs-field"><span>View</span><select class="form-select" aria-label="Condition view" data-case-view></select></label>
+      <label class="fs-field" data-case-camera-field><span>Orientation</span><select class="form-select" aria-label="Condition camera orientation" data-case-camera><option value="suggested">Suggested view</option><option value="front">Front</option><option value="back">Back</option><option value="right">Right side</option><option value="left">Left side</option><option value="top">From above</option><option value="free" hidden>Free rotation</option></select></label>
+      <label class="fs-field" data-case-context-field><span>Posture</span><select class="form-select" aria-label="Comparison posture" data-case-context><option value="standing">Upright standing</option><option value="bend">Forward bend</option><option value="pregnancy">Pregnancy</option></select></label>
+      <label class="fs-field" data-case-guide-field><span>Plane and axis</span><select class="form-select" aria-label="Anatomical guide on the comparison" data-case-guide><option value="off">Off</option><option value="sagittal">Sagittal</option><option value="frontal">Frontal</option><option value="transverse">Transverse</option><option value="all">All three</option></select></label>
+    </div>
+    <div class="cx-week" data-case-week-row hidden>
+      <label class="ms-slider"><span>Pregnancy week <output class="tabular-nums" data-case-week-value>32</output></span><input class="form-range" type="range" min="9" max="37" step="1" value="32" data-case-week aria-label="Pregnancy week in the comparison"></label>
+      <span class="text-small" data-case-gestation-note></span>
+    </div>
+    </div>
+    <div class="cx-note text-small" data-case-note></div>
+    <details class="ms-details text-small"><summary>Case notes and source</summary>
+      <p data-case-explanation></p><a data-case-source target="_blank" rel="noopener">Read the clinical reference</a>
+    </details>
+  </article>
+</div>
+<div class="mode-heading skeleton-heading"><div class="breadcrumb">Anatomy</div><h1>Female skeletal atlas</h1><p>Explore the whole skeleton or select a bone to inspect its surface and orientation.</p></div>
+<div class="mode-heading pregnancy-heading"><div class="breadcrumb">Biomechanics</div><h1>Pregnancy lab</h1><p>Compare gestational posture, lumbar sections and the bending moment at the base of the spine.</p></div>
+  <div class="pa-tools">
+    <label class="ms-field"><span>Anatomical plane</span>
+      <select class="form-select" aria-label="Anatomical plane" data-guide-plane>
+        <option value="all">All three planes</option><option value="sagittal">Sagittal</option>
+        <option value="frontal">Frontal (coronal)</option><option value="transverse">Transverse (axial)</option>
+      </select>
+    </label>
+    <div class="pa-checks" role="group" aria-label="Anatomical guides">
+      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-planes checked><span class="form-check-label">Planes</span></label>
+      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-axes checked><span class="form-check-label">Rotation axes</span></label>
+    </div>
+  </div>
+  <div class="pa-key text-small" data-guide-key aria-label="Plane and axis pairs">
+    <div class="pa-item pa-sagittal"><i aria-hidden="true"></i><div><strong>Sagittal</strong><span>Mediolateral axis · left–right</span></div></div>
+    <div class="pa-item pa-frontal"><i aria-hidden="true"></i><div><strong>Frontal (coronal)</strong><span>Anteroposterior axis · front–back</span></div></div>
+    <div class="pa-item pa-transverse"><i aria-hidden="true"></i><div><strong>Transverse (axial)</strong><span>Longitudinal axis · head–feet</span></div></div>
+  </div>
+  <div class="pa-selected text-small" data-guide-description hidden></div>
+  <div class="fs-atlas" data-atlas-panel hidden>
+    <div class="fs-fields">
+      <label class="fs-field"><span>Region</span>
+        <select data-region class="form-select" aria-label="Skeletal region">
+          <option value="all">Whole skeleton</option><option value="skull">Skull and jaw</option><option value="spine">Vertebral column</option><option value="lumbar">Lumbar spine</option><option value="chest">Rib cage</option><option value="shoulder">Shoulder girdle</option><option value="pelvis">Pelvis</option>
+          <optgroup label="Upper limbs"><option value="arm-RIGHT">Right arm and forearm</option><option value="arm-LEFT">Left arm and forearm</option><option value="hand-RIGHT">Right hand</option><option value="hand-LEFT">Left hand</option></optgroup>
+          <optgroup label="Lower limbs"><option value="leg-RIGHT">Right thigh and leg</option><option value="leg-LEFT">Left thigh and leg</option><option value="foot-RIGHT">Right foot</option><option value="foot-LEFT">Left foot</option></optgroup>
+        </select>
+      </label>
+      <label class="fs-field"><span>Structure</span>
+        <select data-structure class="form-select" aria-label="Structure to inspect"><option value="all">All structures</option></select>
+      </label>
+      <label class="fs-field"><span>View</span>
+        <select data-atlas-view class="form-select" aria-label="Skeleton orientation">
+          <option value="front">Front</option><option value="back">Back</option><option value="right">Right side</option><option value="left">Left side</option><option value="top">From above</option><option value="oblique" selected>Three-quarter</option><option value="free" hidden>Free rotation</option>
+        </select>
+      </label>
+    </div>
+    <div class="pa-motion" data-demo-row hidden>
+      <label class="ms-slider"><span>Example trunk movement <output class="tabular-nums" data-demo-angle-label>Neutral · 0°</output></span>
+        <input class="form-range" type="range" min="-15" max="15" step="0.5" value="0" data-demo-angle aria-label="Illustrative trunk movement angle">
+      </label>
+      <button type="button" class="btn" data-demo-play>Play movement</button>
+    </div>
+    <div class="fs-views">
+      <figure>
+        <figcaption data-primary-title>Front view</figcaption>
+        <canvas class="fs-canvas" data-atlas-main role="img" aria-label="Front view of the full adult female skeleton"></canvas>
+      </figure>
+      <figure>
+        <figcaption data-detail-title>Back view</figcaption>
+        <canvas class="fs-canvas" data-atlas-detail role="img" aria-label="Back view of the full adult female skeleton"></canvas>
+      </figure>
+    </div>
+    <div class="fs-caption text-small"><span data-description>Drag to rotate. Select a bone for a close-up.</span>
+      <button type="button" class="btn" data-clear-selection hidden>Show opposite view</button>
+      <button type="button" class="btn" data-realign hidden>Align second view</button>
+    </div>
+  </div>
+  <div data-preg-panel hidden>
+  <div class="ms-timeline">
+    <div class="ms-timebar">
+      <label for="scl-preg-week">Pregnancy week <strong class="tabular-nums" data-week-value>32</strong></label>
+      <button type="button" class="btn btn-primary" data-play>Play weeks</button>
+    </div>
+    <input class="form-range" type="range" id="scl-preg-week" min="9" max="37" step="1" value="32" data-week>
+    <div class="ms-ticks text-small text-muted" aria-hidden="true"><span>9</span><span>21</span><span>28</span><span>37 weeks</span></div>
+  </div>
+  <div class="ms-modes">
+    <label class="ms-field"><span>Scenario</span>
+      <select class="form-select" aria-label="Scenario" data-scenario>
+        <option value="standing">Upright standing</option><option value="extension">Example backward lean</option><option value="bend">Forward bend</option><option value="carry">Hold a weight</option><option value="custom" hidden>Custom position</option>
+      </select>
+    </label>
+    <label class="ms-field"><span>Framing</span>
+      <select class="form-select" aria-label="Pregnancy framing" data-framing><option value="whole">Whole skeleton</option><option value="torso">Torso</option><option value="lumbar">Lumbar spine</option></select>
+    </label>
+    <label class="ms-field"><span>View</span>
+      <select class="form-select" aria-label="3D view" data-view>
+        <option value="oblique">Three-quarter</option><option value="side">Right side</option><option value="front">Front</option><option value="back">Back</option><option value="top">From above</option><option value="lumbar" hidden>Lumbar close-up</option><option value="free" hidden>Free rotation</option>
+      </select>
+    </label>
+  </div>
+  <div class="ms-surfaces">
+    <div class="ms-main">
+      <canvas data-scene class="ms-scene cursor-interaction" role="img" aria-label="Three-dimensional anatomy of the maternal torso and lower back"></canvas>
+      <div class="ms-legend text-small">
+        <span><i class="ms-plane-key" aria-hidden="true"></i>Lumbar slice</span>
+        <span data-ref-key><i class="ms-ref-key" aria-hidden="true"></i>Pinned outline</span>
+        <span data-front-key><i class="ms-envelope-key" aria-hidden="true"></i>Abdomen</span>
+      </div>
+      <div class="fs-reach-note text-small" data-reach-note hidden>Test load beyond the reference arms’ reach.</div>
+      <div class="ms-controls">
+        <label class="ms-slider"><span>Sagittal trunk angle <output class="tabular-nums" data-angle-value aria-live="off">0°</output></span>
+          <input data-angle class="form-range" type="range" min="-6" max="25" step="0.5" value="0" aria-label="Sagittal trunk angle">
+        </label>
+        <label class="ms-slider"><span>Held mass <output class="tabular-nums" data-mass-value aria-live="off">0 kg</output></span>
+          <input data-mass class="form-range" type="range" min="0" max="6" step=".5" value="0" aria-label="Held mass">
+        </label>
+        <label class="ms-slider ms-reach"><span>Reach ahead of navel <output class="tabular-nums" data-reach-value aria-live="off">Add a weight</output></span>
+          <input data-reach class="form-range" type="range" min="5" max="35" step="1" value="10" aria-label="Horizontal reach from navel to centre of held mass" disabled>
+        </label>
+      </div>
+    </div>
+    <div class="ms-analysis">
+      <div class="ms-section-top"><h3>Axial bone section</h3>
+        <select class="form-select" aria-label="Lumbar vertebra for the axial section" data-level><option>L1</option><option>L2</option><option selected>L3</option><option>L4</option><option>L5</option><option>L6</option></select>
+      </div>
+      <canvas data-section role="img" aria-label="Horizontal section of the lumbar spine seen from the feet"></canvas>
+      <div class="text-small text-muted ms-section-note" data-slice-note>Viewed from the feet · bone contours</div>
+      <label class="ms-slider ms-slice-slider text-small"><span>Slice offset <output data-offset-value aria-live="off">0 mm</output></span>
+        <input class="form-range" data-offset type="range" min="-6" max="6" step="1" value="0" aria-label="Axial slice offset in millimetres, positive toward the head">
+      </label>
+      <hr>
+      <h3>Spine-base bending moment</h3>
+      <div class="text-small">Sagittal plane · mediolateral axis</div>
+      <div class="ms-gauge"><strong class="viz-stat-value tabular-nums" data-total>7.2</strong><span>N·m</span><span class="text-small text-muted" data-direction>forward</span></div>
+      <table class="table table-sm ms-table">
+        <caption class="sr-only">Static gravitational moments around the spine–pelvis joint, in newton-metres</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Current</th><th scope="col">Pinned</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Torso</th><td data-body-now>7.2</td><td data-body-pin>4.8</td></tr>
+          <tr><th scope="row">Held weight</th><td data-load-now>0.0</td><td data-load-pin>0.0</td></tr>
+          <tr><th scope="row">Combined</th><td data-total-now>7.2</td><td data-total-pin>4.8</td></tr>
+        </tbody>
+      </table>
+      <div class="ms-pin-line"><span class="text-small" data-pin-note>Pinned at week 9</span><button type="button" class="btn" data-pin>Pin current</button></div>
+    </div>
+  </div>
+  <details class="ms-details">
+    <summary>Measurements and display</summary>
+    <dl class="ms-measures">
+      <div><dt>Standing depth at navel</dt><dd data-depth>29.9 cm</dd></div>
+      <div><dt>Torso centre ahead of joint</dt><dd data-arm>2.9 cm</dd></div>
+      <div><dt>Held mass ahead of joint</dt><dd data-load-arm>—</dd></div>
+      <div><dt>Difference from pinned moment</dt><dd data-delta>+2.5 N·m</dd></div>
+      <div><dt>Bony opening in axial section</dt><dd data-foramen>—</dd></div>
+      <div><dt>Observed navel depths at nearest visit</dt><dd data-observed>25.8–34.5 cm at 32.3 weeks</dd></div>
+    </dl>
+    <div class="ms-checks">
+      <label class="form-check"><input type="checkbox" class="form-check-input" data-skin checked><span class="form-check-label">Body surface</span></label>
+      <label class="form-check"><input type="checkbox" class="form-check-input" data-gravity checked><span class="form-check-label">Gravity arrows</span></label>
+      <label class="form-check"><input type="checkbox" class="form-check-input" data-ghost checked><span class="form-check-label">Pinned outline</span></label>
+      <button class="btn" type="button" data-restore>Restore week 9 reference</button>
+    </div>
+  </details>
+  </div>
+  <details class="ms-details model-sources" data-origin-notes>
+    <summary>Model and sources</summary>
+    <p><strong>Conditions.</strong> Each comparison begins with the same reference anatomy and uses one illustrative finding. Numerical controls set the displayed geometry. The comparison has no clinical severity or time scale. Soft tissues, tissue sections and fracture surfaces are reconstructed for teaching. Joint-space examples use the distance between modeled bone surfaces. Symptoms and clinical outcomes require individual assessment.</p>
+    <p><strong>Pregnancy context.</strong> Both 3D panels use the same gestational week, body dimensions and example posture. The condition is selected independently. Schematics depict local tissue mechanisms. The pregnancy biomechanics tab separately estimates the gravitational bending moment for a posture and held weight.</p>
+    <p><strong>Planes and axes.</strong> A plane describes where a movement occurs. Its rotation axis is perpendicular to it. The mediolateral axis is also called the transverse axis, the anteroposterior axis the sagittal axis, and the longitudinal axis the vertical axis. The guides intersect at the spine–pelvis joint in the whole-body and torso views. In regional and individual bone views they pass through the displayed anatomy. In the pregnancy lumbar close-up they meet at the selected slice. Their directions stay aligned with the upright reference. R and L mean right and left, A and P mean anterior and posterior, and S and I mean superior and inferior. A circled dot marks the end of an axis facing you. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology" target="_blank" rel="noopener">OpenStax Anatomical Terminology</a> · <a href="https://biomechanics.byu.edu/exsc362/chapter07video.html" target="_blank" rel="noopener">BYU Joint Actions</a>.</p>
+    <p><strong>Trunk movement.</strong> In the whole-skeleton view, choose one plane to move the trunk with the pelvis fixed. The angle is distributed across lumbar and thoracic joints as a teaching example. The pregnancy calculation estimates forward and backward bending about the mediolateral axis. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements" target="_blank" rel="noopener">OpenStax Types of Body Movements</a>.</p>
+    <p><strong>Skeletal anatomy.</strong> All 143 labeled surfaces come from one adult Visible Human Female CT reference. The atlas groups the cranium with the upper jaw, the sacrum with the coccyx, and the phalanges within each digit. This individual has six lumbar vertebrae. The source CT has partial coverage at both elbows. The atlas omits the hyoid and most sesamoids. The bone surfaces were simplified and placed in an illustrative upright stance. <a href="https://doi.org/10.57967/hf/10464" target="_blank" rel="noopener">BoneHub, Alavi and Asseln</a> · <a href="https://doi.org/10.1038/s41597-022-01905-2" target="_blank" rel="noopener">Andreassen and colleagues</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p class="fs-preg-note"><strong>Axial section.</strong> The transverse slice comes from the same posed bone geometry shown in 3D. Slice height and angle affect the visible opening within the vertebral arch.</p>
+    <p class="fs-preg-note"><strong>Pregnancy stages.</strong> Navel depth and width use standing averages from 15 participants measured at five prenatal visits. Week labels are rounded, and values between visits are interpolated. The observed range gives the smallest and largest depths recorded at the nearest visit. The surrounding body surface is illustrative. <a href="https://archive.org/download/DTIC_ADA364792/DTIC_ADA364792.pdf#page=47" target="_blank" rel="noopener">Perkins and Blackwell, tables 14–15</a>.</p>
+    <p class="fs-preg-note"><strong>Posture.</strong> The angle is the change in trunk orientation from the reference stance, distributed across the lumbar joints. The backward-lean example increases from 0° to 6° over pregnancy. The model poses the arms toward a held load while preserving the lengths of the reference bones. Postures and joint motion are illustrative. <a href="https://doi.org/10.1371/journal.pone.0337595" target="_blank" rel="noopener">Systematic review of pregnancy biomechanics</a>.</p>
+    <p class="fs-preg-note"><strong>Loading.</strong> For each modeled mass, weight in newtons is multiplied by horizontal distance in metres from the spine–pelvis joint. The calculation includes the published torso segment and an optional point mass at navel height. Positive values indicate forward bending. The arms and legs provide anatomical context. Separate limb loads, muscle forces, disc pressure and personal lifting limits fall outside this static teaching model. <a href="https://doi.org/10.1016/j.gaitpost.2019.12.024" target="_blank" rel="noopener">Haddox and colleagues, table 1</a>.</p>
+  </details>
+</main>
+  <div class="sr-only" data-live aria-live="polite" aria-atomic="true"></div><i data-probe aria-hidden="true"></i>
+</section>
