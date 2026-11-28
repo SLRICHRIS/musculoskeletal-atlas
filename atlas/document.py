@@ -8,9 +8,27 @@ from pathlib import Path
 from . import APP_NAME
 
 ROOT = Path(__file__).resolve().parent
-MODULES = (
-    "inflate", "gestation", "model", "pose", "render", "section", "guides", "explorer",
-    "case-catalog", "case-mesh", "case-model", "case-diagrams", "case-view", "controls",
+# These scripts share one private scope. Initializers use earlier declarations.
+SCRIPTS = (
+    "vendor/tiny-inflate.js",
+    "engine/pregnancy/stages.js",
+    "engine/elements.js",
+    "engine/anatomy/skeleton.js",
+    "engine/pregnancy/mechanics.js",
+    "engine/rendering/palette.js",
+    "engine/anatomy/pose.js",
+    "engine/pregnancy/surface.js",
+    "engine/rendering/canvas.js",
+    "engine/pregnancy/scene.js",
+    "engine/pregnancy/section.js",
+    "engine/anatomy/planes.js",
+    "engine/anatomy/explorer.js",
+    "engine/conditions/catalog.js",
+    "engine/conditions/geometry.js",
+    "engine/conditions/model.js",
+    "engine/conditions/sections.js",
+    "engine/conditions/viewer.js",
+    "engine/controls.js",
 )
 
 
@@ -49,8 +67,8 @@ def render_document():
         .replace("__CASE_COUNT__", str(len(cases)))
     )
     font = base64.b64encode((ROOT / "assets/dm-sans-latin.woff2").read_bytes()).decode("ascii")
-    theme = read("ui/workstation.css").replace("__FONT_DATA__",font)
-    code = "\n".join(read(f"engine/{module}.js") for module in MODULES)
+    theme = read("ui/workstation.css").replace("__FONT_DATA__", font)
+    code = "\n".join(read(path) for path in SCRIPTS)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
