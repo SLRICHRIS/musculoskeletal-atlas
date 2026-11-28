@@ -22,12 +22,15 @@ SCRIPTS = (
     "engine/pregnancy/scene.js",
     "engine/pregnancy/section.js",
     "engine/anatomy/planes.js",
+    "engine/anatomy/plane-picker.js",
     "engine/anatomy/explorer.js",
     "engine/conditions/catalog.js",
     "engine/conditions/geometry.js",
     "engine/conditions/model.js",
     "engine/conditions/sections.js",
+    "engine/conditions/comparison.js",
     "engine/conditions/viewer.js",
+    "engine/pregnancy/trend.js",
     "engine/controls.js",
 )
 
@@ -67,13 +70,14 @@ def render_document():
         .replace("__CASE_COUNT__", str(len(cases)))
     )
     font = base64.b64encode((ROOT / "assets/dm-sans-latin.woff2").read_bytes()).decode("ascii")
-    theme = read("ui/workstation.css").replace("__FONT_DATA__", font)
+    display_font = base64.b64encode((ROOT / "assets/instrument-serif-latin.woff2").read_bytes()).decode("ascii")
+    theme = read("ui/workstation.css").replace("__FONT_DATA__", font).replace("__DISPLAY_FONT__", display_font)
     code = "\n".join(read(path) for path in SCRIPTS)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{escape(APP_NAME)}</title>'
-        '<style>' + read("ui/layout.css") + '\n' + theme + '</style></head><body>'
+        '<style>' + read("ui/layout.css") + '\n' + theme + '\n' + read("ui/study-tools.css") + '</style></head><body>'
         + read("assets/icons.svg") + layout + '<script type="application/json" id="atlas-data">'
         + payload + '</script><script>(()=>{"use strict";\n'
         + 'const projectData=JSON.parse(document.getElementById("atlas-data").textContent);\n'

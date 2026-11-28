@@ -23,14 +23,22 @@ function demoLabel(){
   const d=guidePairs[guideState.pair];
   return Number(Math.abs(demo.angle).toFixed(1))+'° '+(demo.angle>0?d.positive:d.negative);
 }
+const guideDisclosure = {skeleton: true, pregnancy: false};
+function rememberGuideDisclosure() {
+  const mode = root.dataset.mode;
+  if (Object.hasOwn(guideDisclosure, mode)) guideDisclosure[mode] = ui['guide-panel'].open;
+}
 function updateGuideText(){
   const pair=guidePairs[guideState.pair],shown=visibleGuides();
   root.dataset.guidesActive=String(shown);
   root.dataset.axesOnly=String(shown&&!guideState.planes);
-  ui['guide-key'].hidden=!shown||!!pair;
+  const orientation = pair ? pair.name.split(' (')[0] : 'All three';
+  const layers = guideState.planes && guideState.axes ? 'planes and axes' : guideState.planes ? 'planes' : 'axes';
+  ui['guide-context'].textContent = shown ? orientation + ' · ' + layers : 'Guides off';
   const line=ui['guide-description'];
-  line.hidden=!pair;
-  if(pair)line.textContent='The '+pair.name.split(' (')[0].toLowerCase()+' plane divides the body into '+pair.halves+' portions. '+pair.motion+(guideState.pair==='sagittal'?' occur':' occurs')+' around the '+pair.axis.toLowerCase()+' ('+pair.direction+') axis.';
+  line.hidden=shown&&!pair;
+  if(!shown)line.textContent='Turn on Planes or Rotation axes to show the guides.';
+  else if(pair)line.textContent='The '+pair.name.split(' (')[0].toLowerCase()+' plane divides the body into '+pair.halves+' portions. '+pair.motion+(guideState.pair==='sagittal'?' occur':' occurs')+' around the '+pair.axis.toLowerCase()+' ('+pair.direction+') axis.';
   ui['demo-row'].hidden=!availableDemo();
   ui['demo-angle'].value=demo.angle;ui['demo-angle'].setAttribute('aria-valuetext',demoLabel());
   ui['demo-angle-label'].textContent=demoLabel();ui['demo-play'].textContent=demo.playing?'Pause movement':'Play movement';
@@ -39,14 +47,15 @@ function resetDemo(){
   demo.angle=0;demo.playing=false;demo.phase=0;demo.poseKey='';atlasPose=neutralSkeleton;
 }
 function installGuides(){
+  drawPlaneGlyphs();
   const change=()=>{
-    const choice=ui['guide-plane'].value;
+    const choice=ui['plane-choices'].querySelector('input:checked').value;
     if(guideState.pair!==choice){resetDemo();guideState.companion=null;}
     guideState.pair=choice;guideState.planes=ui['show-planes'].checked;guideState.axes=ui['show-axes'].checked;
     if(!visibleGuides())guideState.companion=null;
     updateGuideText();invalidate(true);
   };
-  for(const field of ['guide-plane','show-planes','show-axes'])ui[field].addEventListener('change',change);
+  for(const field of ['plane-choices','show-planes','show-axes'])ui[field].addEventListener('change',change);
   ui['demo-angle'].addEventListener('input',()=>{
     demo.playing=false;demo.angle=Number(ui['demo-angle'].value);demo.phase=0;updateGuideText();invalidate();
   });

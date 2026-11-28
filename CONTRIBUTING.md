@@ -1,6 +1,6 @@
 # Contributing to jananī
 
-For a first change, start with the workspace you want to affect. **Conditions** uses a catalog record and a case-specific visual model. **Female skeleton** uses the CT surfaces, selection and anatomical guides. **Pregnancy lab** uses stage tables and a static loading calculation. The [architecture guide](docs/architecture.md) maps each feature to its source files.
+For a first change, start with the workspace you want to affect. **Conditions** uses a catalog record and a case-specific visual model. **Female skeleton** uses the CT surfaces, selection and anatomical guides. **Pregnancy lab** uses stage tables and a static loading calculation. The source map and illustrated design guide describe where each feature lives and how a reader interacts with it. [Architecture](docs/architecture.md) · [Interaction design](docs/interaction-design.md)
 
 ## Set up a development checkout
 
@@ -21,7 +21,7 @@ From the repository root, run the checks that correspond to your change.
 | --- | --- |
 | `python -m unittest discover -s tests -v` | Catalog identity and sources, README coverage counts, script manifest, embedded data, mesh record boundaries, triangle indices and local documentation paths. |
 | `python tools/build_case_catalog.py --check` | The human-readable case catalog matches the JSON used by the application. |
-| `python tests/browser_smoke.py` | The real Streamlit entry point starts in a temporary local process. Chromium opens all cases on desktop, checks the slider or symptom picker, verifies that changing scoliosis affects only the example canvas, then checks search, the skeleton, pregnancy comparison and sources on desktop and mobile. |
+| `python tests/browser_smoke.py` | The real Streamlit entry point starts in a temporary local process. Chromium opens all cases on desktop, checks the slider or symptom picker, verifies that changing scoliosis affects only the example canvas, and checks Wipe registration, layout fallbacks, radio-key navigation, remembered guides and the gestational chart at 1390, 375 and 320 pixels. |
 | `python -m streamlit run streamlit_app.py` | Starts the app for manual review of the geometry, labels and interactions you changed. |
 
 GitHub Actions runs these checks on pushes to `main` and on pull requests. The scripted browser tests start and stop their own server. On a fresh Linux machine, `python -m playwright install --with-deps --only-shell chromium` also installs the browser's operating-system dependencies. [Verification workflow](.github/workflows/verify.yml) · [Playwright installation](https://playwright.dev/python/docs/library)
@@ -40,6 +40,8 @@ A catalog row makes the case searchable. The scene or section implementation giv
 ## Change a pregnancy calculation
 
 Trace the input through [stages.js](atlas/engine/pregnancy/stages.js), [mechanics.js](atlas/engine/pregnancy/mechanics.js) and the [readout update](atlas/engine/controls.js). Document the source table, native unit, conversion and sign convention in the [model guide](docs/models-and-sources.md). For an equation change, add an example whose result can also be calculated by hand.
+
+The signed chart and exact table both call the model. When changing an input, include it in the trend cache key if it affects a trajectory. Keep the saved-week marker independent of the week slider. [Trend renderer](atlas/engine/pregnancy/trend.js)
 
 For example, the shipped browser test pins an upright 2 kg load at 10 cm of reach and moves it to 20 cm at the same week. The torso moment stays fixed and the displayed total difference is **+2.0 N·m**. That exercise couples a physical invariant to the controls a reader actually uses.
 

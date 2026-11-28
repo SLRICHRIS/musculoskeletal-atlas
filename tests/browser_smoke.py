@@ -101,6 +101,84 @@ def check_catalog(workspace):
         expect(value).to_have_text(endpoint)
 
 
+def horizontal_drag(page, start, end, y):
+    if page.evaluate("navigator.maxTouchPoints"):
+        session = page.context.new_cdp_session(page)
+        try:
+            def touch(event, x):
+                points = [] if x is None else [{"x": x, "y": y}]
+                session.send("Input.dispatchTouchEvent", {"type": event, "touchPoints": points})
+
+            touch("touchStart", start)
+            for step in range(1, 7):
+                touch("touchMove", start + (end - start) * step / 6)
+            touch("touchEnd", None)
+        finally:
+            session.detach()
+    else:
+        page.mouse.move(start, y)
+        page.mouse.down()
+        page.mouse.move(end, y, steps=6)
+        page.mouse.up()
+
+
+def check_comparison(page, workspace):
+    def field(name):
+        return workspace.locator(f"[data-{name}]")
+
+    stage = field("comparison-stage")
+    slider = field("wipe-position")
+    expect(field("case-value")).to_have_text("37 mm")
+    narrow = stage.evaluate("() => matchMedia('(max-width: 600px)').matches")
+    expect(stage).to_have_attribute("data-layout", "wipe" if narrow else "pair")
+    field("layout-wipe").click()
+    expect(stage).to_have_attribute("data-layout", "wipe")
+    stage.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+    reference, example = field("case-baseline"), field("case-example")
+    bounds = reference.bounding_box()
+    for key, value in example.bounding_box().items():
+        assert abs(value - bounds[key]) < 0.75, (key, value, bounds)
+    before = (pixel_signature(reference), pixel_signature(example))
+    slider.press("Home")
+    expect(slider).to_have_attribute("aria-valuetext", "0% reference, 100% example")
+    slider.press("End")
+    expect(slider).to_have_attribute("aria-valuetext", "100% reference, 0% example")
+    assert "100%" in example.evaluate("e => getComputedStyle(e).clipPath")
+    slider.press("ArrowLeft")
+    expect(slider).to_have_value("99")
+    assert before == (pixel_signature(reference), pixel_signature(example))
+
+    handle = field("wipe-handle")
+    handle.scroll_into_view_if_needed()
+    grip = handle.bounding_box()
+    bounds = field("wipe-layer").bounding_box()
+    y = grip["y"] + grip["height"] / 2
+    horizontal_drag(page, grip["x"] + grip["width"] / 2, bounds["x"] + bounds["width"] * 0.25, y)
+    reveal = slider.input_value()
+    assert 20 <= int(reveal) <= 30, reveal
+    horizontal_drag(page, bounds["x"] + bounds["width"] * 0.53, bounds["x"] + bounds["width"] * 0.76, y)
+    expect(field("case-camera")).to_have_value("free")
+    stage.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+    assert before[0] != pixel_signature(reference)
+    assert before[1] != pixel_signature(example)
+    expect(slider).to_have_value(reveal)
+    expect(field("case-amount")).to_have_value("100")
+
+    case_directory(workspace).locator('button[value="pgp"]').click()
+    expect(stage).to_have_attribute("data-layout", "pair")
+    expect(field("layout-wipe")).to_be_disabled()
+    case_directory(workspace).locator('button[value="osteoporosis"]').click()
+    expect(stage).to_have_attribute("data-layout", "wipe")
+    field("case-view").select_option("local")
+    expect(field("layout-wipe")).to_be_disabled()
+    expect(stage).to_have_attribute("data-layout", "pair")
+    field("case-view").select_option("diagram")
+    expect(stage).to_have_attribute("data-layout", "wipe")
+    case_directory(workspace).locator('button[value="scoliosis"]').click()
+    field("layout-pair").click()
+    expect(stage).to_have_attribute("data-layout", "pair")
+
+
 def check_workspaces(page, *, exhaustive):
     workspace = page.frame_locator('iframe[title*="interactive anatomy and pregnancy"]')
 
@@ -109,6 +187,7 @@ def check_workspaces(page, *, exhaustive):
 
     expect(workspace.locator(".brand")).to_have_text("jananī", timeout=30_000)
     workspace.locator("html").evaluate("() => document.fonts.ready.then(() => true)")
+    check_comparison(page, workspace)
     if exhaustive:
         check_catalog(workspace)
 
@@ -122,13 +201,35 @@ def check_workspaces(page, *, exhaustive):
     expect(by_data("case-legend")).to_contain_text("Nerve root")
 
     by_data("anatomy-button").click()
-    by_data("guide-plane").select_option("transverse")
+    planes = by_data("guide-panel")
+    expect(planes).to_have_attribute("open", "")
+    transverse = workspace.get_by_role("radio", name=re.compile("^Transverse"))
+    sagittal = workspace.get_by_role("radio", name=re.compile("^Sagittal"))
+    transverse.check()
+    expect(by_data("guide-description")).to_contain_text("longitudinal")
+    by_data("show-planes").uncheck()
+    by_data("show-axes").uncheck()
+    expect(by_data("guide-context")).to_have_text("Guides off")
+    by_data("show-axes").check()
+    by_data("show-planes").check()
     by_data("demo-angle").press("End")
     expect(by_data("demo-angle-label")).to_contain_text("left rotation")
-    by_data("guide-plane").select_option("sagittal")
+    transverse.press("ArrowRight")  # Wrap to All three, then advance to Sagittal.
+    workspace.get_by_role("radio", name=re.compile("^All three")).press("ArrowRight")
+    expect(sagittal).to_be_checked()
     expect(by_data("demo-angle-label")).to_contain_text("Neutral")
 
     by_data("preg-button").click()
+    expect(planes.locator("fieldset")).to_be_hidden()
+    expect(by_data("guide-context")).to_contain_text("Sagittal")
+    planes.locator("summary").press("Enter")
+    expect(sagittal).to_be_visible()
+    expect(sagittal).to_be_checked()
+    planes.locator("summary").press("Enter")
+    if page.viewport_size["width"] <= 720:
+        order = [workspace.locator(selector).bounding_box()["y"] for selector in
+                 (".trend-card", ".preg-workbench .ms-main", ".moment-card", ".slice-card")]
+        assert order == sorted(order), f"Phone study order: {order}"
     expect(by_data("week")).to_have_value("32")
     by_data("scenario").select_option("carry")
     expect(by_data("load-now")).to_have_text("6.0")
@@ -140,10 +241,36 @@ def check_workspaces(page, *, exhaustive):
     expect(by_data("reach")).to_have_value("20")
     expect(by_data("delta")).to_have_text("+2.0 N·m")
     expect(by_data("body-now")).to_have_text(torso_at_pin)
+    chart = by_data("moment-chart")
+    rows = by_data("trend-table").get_by_role("row")
+    workspace.get_by_text("Values at study weeks", exact=True).click()
+    expect(rows).to_have_count(5)
+    weeks = by_data("trend-table").get_by_role("rowheader").all_text_contents()
+    assert weeks == ["9", "21", "28", "32", "37"], weeks
+    cells = rows.nth(3).get_by_role("cell")
+    expect(cells.nth(0)).to_have_text(by_data("total-now").text_content())
+    expect(cells.nth(1)).to_have_text(by_data("total-pin").text_content())
+    saved_moment = by_data("total-pin").text_content()
+    by_data("week").press("End")
+    expect(chart).to_have_attribute("aria-label", re.compile(r"Current week 37,.*Pinned week 32,"))
+    expect(by_data("total-pin")).to_have_text(saved_moment)
+    expect(rows.last.get_by_role("cell").first).to_have_text(by_data("total-now").text_content())
+    expect(rows.last.get_by_role("cell").last).not_to_have_text(saved_moment)
+    expect(by_data("series-week")).to_have_text("37")
+    expect(by_data("series-current")).to_have_text("18.7")
+    expect(by_data("series-pinned")).to_have_text("16.7")
+    expect(by_data("total-pin")).to_have_text("13.2")
+    expect(by_data("delta")).to_have_text("+5.5 N·m")
+    by_data("week").press("ArrowLeft")
+    expect(by_data("series-week")).to_have_text("36")
+    expect(by_data("series-current")).to_have_text(by_data("total-now").text_content())
     by_data("level").select_option("L6")
     expect(by_data("scene")).to_have_attribute("aria-label", re.compile("L6 section"))
     by_data("open-sources").click()
     expect(by_data("origin-notes")).to_have_attribute("open", "")
+    by_data("anatomy-button").click()
+    expect(planes).to_have_attribute("open", "")
+    expect(sagittal).to_be_checked()
     by_data("cases-button").click()
     expect(by_data("case-title")).to_have_text("Focal lumbar disc herniation")
     overflow = workspace.locator("html").evaluate("e => e.scrollWidth - e.clientWidth")
@@ -154,8 +281,9 @@ def main():
     with local_app() as address, sync_playwright() as api:
         browser = api.chromium.launch()
         try:
-            for width in (1390, 375):
-                page = browser.new_page(viewport={"width": width, "height": 930}, has_touch=width < 600)
+            for width in (1390, 375, 320):
+                page = browser.new_page(viewport={"width": width, "height": 930}, has_touch=width < 600,
+                                        reduced_motion="reduce" if width == 320 else "no-preference")
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 try:

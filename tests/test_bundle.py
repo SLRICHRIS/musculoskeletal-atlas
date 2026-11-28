@@ -87,7 +87,10 @@ class BundleTests(unittest.TestCase):
         payload = json.loads("".join(probe.payload_chunks))
         self.assertEqual("".join(probe.title), APP_NAME)
         self.assertEqual(probe.external_scripts, [])
-        self.assertNotRegex(page, r"__(APP_NAME|CASE_COUNT|CASE_INDEX|FONT_DATA)__")
+        self.assertNotRegex(page, r"__(APP_NAME|CASE_COUNT|CASE_INDEX|FONT_DATA|DISPLAY_FONT)__")
+        for name in ("dm-sans-latin.woff2", "instrument-serif-latin.woff2"):
+            content = (ROOT / "assets" / name).read_bytes()
+            self.assertIn(base64.b64encode(content).decode("ascii"), page)
         for key in ("skeleton", "joints", "calibration", "conditions"):
             self.assertEqual(payload[key], load_data(f"{key}.json"))
         groups = {}

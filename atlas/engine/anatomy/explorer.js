@@ -251,9 +251,11 @@ function installAtlasPointer(panel,index){
 }
 function setMode(preg){
   if(!inCases&&inPregnancy===preg)return;
+  rememberGuideDisclosure();
   if(root.dataset.focus==='true')focusViewer(false);
   inCases=false;stopCasePlay();ui['case-panel'].hidden=true;ui['cases-button'].setAttribute('aria-pressed','false');
   stopPlay();demo.playing=false;inPregnancy=preg;root.dataset.mode=preg?'pregnancy':'skeleton';
+  ui['guide-panel'].open=guideDisclosure[root.dataset.mode];
   ui['anatomy-button'].setAttribute('aria-pressed',String(!preg));ui['preg-button'].setAttribute('aria-pressed',String(preg));
   ui['atlas-panel'].hidden=preg;ui['preg-panel'].hidden=!preg;updateGuideText();invalidate(true);
 }

@@ -60,7 +60,7 @@ function draw(now){
     else if(now-lastFrame<(reduced.matches?190:45)){invalidate();return;}
   }
   lastFrame=now;
-  refreshState();updateValues();renderScene();renderSection();
+  refreshState();updateValues();renderScene();renderSection();renderMomentTrend();
   if(speak){ui.live.textContent=main.getAttribute('aria-label')+' Pinned at week '+Math.round(pinned.week)+'.';speak=false;}
   if(playing)invalidate();
 }
@@ -131,6 +131,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&(playing||
 function themeChanged(){readTheme();caseInk=caseColours();legendKey='';invalidate();}
 new ResizeObserver(()=>invalidate()).observe(main);
 new ResizeObserver(()=>invalidate()).observe(axial);
+new ResizeObserver(()=>invalidate()).observe(ui['moment-chart']);
 new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['style','class','data-theme']});
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChanged);
 initExplorer();initCases();

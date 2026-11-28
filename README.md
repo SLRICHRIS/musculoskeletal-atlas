@@ -2,7 +2,7 @@
 
 **Interactive 3D anatomy and pregnancy biomechanics.** Explore a female skeletal reference, compare 33 musculoskeletal conditions, and measure how a change in posture or hand position affects the modeled bending moment at the base of the spine.
 
-[Open the live simulator](https://janani.streamlit.app/) · [Run locally](#run-locally) · [Browse all 33 cases](docs/case-catalog.md) · [Model methods and sources](docs/models-and-sources.md) · [Contributor guide](CONTRIBUTING.md)
+[Open the live simulator](https://janani.streamlit.app/) · [Interaction design and walkthroughs](docs/interaction-design.md) · [Run locally](#run-locally) · [Browse all 33 cases](docs/case-catalog.md) · [Model methods and sources](docs/models-and-sources.md) · [Contributor guide](CONTRIBUTING.md)
 
 ![The jananī workspace showing the case library, the reference thoracic spine and a simulated scoliosis example with a 37 mm centerline offset](docs/images/workspace.webp)
 
@@ -10,11 +10,11 @@
 
 | Workspace | What you can do | A useful first comparison |
 | --- | --- | --- |
-| **Conditions** | Search by name or finding, filter by group, and rotate matched reference and example views. Adjust the selected finding or open a tissue section where available. | Select **Thoracic scoliosis** and move the slider between its endpoints. The example centerline moves while the reference stays fixed. |
-| **Female skeleton** | Select a structure from the list or on the model. Inspect the opposite orientation or a bone close-up. Show the planes and their perpendicular axes. | Keep **Whole skeleton** selected, choose **Transverse (axial)** and move the trunk angle. The trunk rotates around the longitudinal axis with the pelvis fixed. |
-| **Pregnancy lab** | Change gestational week, trunk angle, held mass and reach. Examine a lumbar cross-section and pin a posture for comparison. | At week 32, pin a 2 kg load and move it 10 cm farther forward. Read the change in the **Combined** moment. |
+| **Conditions** | Search 33 cases and compare the reference with an example, side by side or through a movable **Wipe** divider. Several cases include a tissue section. | In **Thoracic scoliosis**, move the finding slider to bend the example centerline. Then drag the divider across the same anatomy at a fixed magnification. |
+| **Female skeleton** | Inspect 143 labeled skeletal surfaces. Select a bone for a close-up, or choose an illustrated anatomical plane and its perpendicular rotation axis. | Keep **Whole skeleton** selected, choose **Transverse**, then move the trunk angle. The companion view shows rotation around the longitudinal axis with the pelvis fixed. |
+| **Pregnancy lab** | Compare two configurations across weeks 9–37. Adjust posture, held mass and reach, inspect a lumbar section, and read the separate torso and load contributions. | Pin a 2 kg load at week 32 and move it 10 cm farther forward. Check the moment change, then advance the week and compare the two curves. |
 
-On a small screen, **Case library** expands the searchable list. In the comparison workspace, **Focus view** gives the canvases more room. Press **Esc** to leave focus view. **Case notes and source** explains the individual finding. **Sources** opens the shared model notes.
+On phone-width screens, eligible cases open in **Wipe**, and **Case library** expands the searchable list. The pelvic girdle pain map keeps separate front and back views. In the comparison workspace, **Focus view** gives the canvases more room. Press **Esc** to leave focus view. **Case notes and source** explains the individual finding. **Sources** opens the shared model notes.
 
 ## What the case library covers
 
@@ -35,14 +35,17 @@ Twenty cases open in a 3D close-up and 12 open in a tissue section. The remainin
 ## A two-minute pregnancy experiment
 
 1. Open **Pregnancy lab**, set **Pregnancy week** to **32** and select **Hold a weight**. The preset uses an upright trunk, **2 kg** and **10 cm** of reach ahead of the navel.
-2. Click **Pin current**, then set **Reach ahead of navel** to **20 cm**. Leave the week, trunk angle and mass fixed. Open **Measurements and display** to see **Difference from pinned moment**.
+2. Click **Pin current**, then set **Reach ahead of navel** to **20 cm**. Leave the week, trunk angle and mass fixed. Read **Change from pinned** under **Spine-base bending moment**.
 3. Compare **Current** and **Pinned**. The torso contribution stays the same. The held-weight and combined moments each increase by approximately **2.0 N·m**.
+4. Move to week **37**. The chart reads **18.7** and **16.7 N·m** for the two configurations at that week. The saved week-32 snapshot remains at **13.2 N·m**, so **Change from pinned** is now **+5.5 N·m**.
 
 You can reproduce the difference by hand. A 2 kg mass moved horizontally by 0.10 m adds $2 \times 9.80665 \times 0.10 = 1.96133$ N·m before rounding. The app displays one decimal place. The full moment uses the horizontal distance from the spine–pelvis joint, so the absolute load arm also includes the distance from that joint to the navel. [Equations, coordinates and inputs](docs/models-and-sources.md#pregnancy-load-calculation)
 
+The [illustrated design guide](docs/interaction-design.md) shows the registered disc comparison, the transverse-plane movement and the pregnancy experiment as they appear in the running app.
+
 ## Run locally
 
-Use **Python 3.12**. Clone the project, then run the commands for your platform from the repository root. The skeleton, font, icons and case data ship with the application. Running it requires no API keys, database or model download.
+Use **Python 3.12**. Clone the project, then run the commands for your platform from the repository root. The skeleton, fonts, icons and case data ship with the application. Running it requires no API keys, database or model download.
 
 ```shell
 git clone https://github.com/SLRICHRIS/musculoskeletal-atlas.git
@@ -90,7 +93,8 @@ The simulator is designed for teaching and software experimentation. The model n
 | Case geometry, cutaways and comparison controls | [atlas/engine/conditions](atlas/engine/conditions/) and [the case records](atlas/data/conditions.json) |
 | Gestation, moments and lumbar cross-sections | [atlas/engine/pregnancy](atlas/engine/pregnancy/) |
 | Cameras, projection and rasterization | [atlas/engine/rendering](atlas/engine/rendering/) |
-| Page markup, styles, icons and typeface | [atlas/ui](atlas/ui/) and [atlas/assets](atlas/assets/) |
+| Interaction states, keyboard behavior and responsive layouts | [Design walkthrough](docs/interaction-design.md) and [study controls](atlas/ui/study-tools.css) |
+| Page markup, styles, icons and typefaces | [atlas/ui](atlas/ui/) and [atlas/assets](atlas/assets/) |
 | Verification and catalog maintenance | [tests](tests/), [catalog generator](tools/build_case_catalog.py) and [contribution instructions](CONTRIBUTING.md) |
 
 ## Verification and deployment
@@ -102,10 +106,10 @@ python -m unittest discover -s tests -v
 python tools/build_case_catalog.py --check
 ```
 
-The browser tests start a real Streamlit server and exercise every catalog item, anatomical movement and the pinned-load experiment. GitHub Actions runs the data and browser checks for pushes to `main` and for pull requests. [Run the checks locally](CONTRIBUTING.md#run-the-checks) · [View verification runs](https://github.com/SLRICHRIS/musculoskeletal-atlas/actions/workflows/verify.yml)
+The browser tests start a real Streamlit server, open every case on desktop, and exercise the three workspaces at 1390, 375 and 320 pixels. They verify the Wipe divider against the rendered canvases, keyboard-driven anatomical movement, the pinned moment and the chart values. GitHub Actions runs the data and browser checks for pushes to `main` and for pull requests. [Run the checks locally](CONTRIBUTING.md#run-the-checks) · [View verification runs](https://github.com/SLRICHRIS/musculoskeletal-atlas/actions/workflows/verify.yml)
 
 The hosted app tracks the public repository on branch `main`, with `streamlit_app.py` as its entry point and Python 3.12 selected in Community Cloud. Runtime dependencies are in [requirements.txt](requirements.txt). To deploy a fork, choose those same settings with the fork's repository and an available subdomain. [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 
 ## Credits
 
-The skeletal surfaces are adapted from *Visible Human Full-Skeleton 3D Bone Models* by Hamid Alavi and Malte Asseln (BoneHub), licensed under CC BY 4.0. The models build on the NLM Visible Human Project and the lower-extremity work by Andreassen and colleagues. Pregnancy inputs come from Perkins and Blackwell and from Haddox, Hausselle and Azoug. Font, icon and decompressor notices accompany the repository. [Sources and asset licenses](docs/models-and-sources.md#sources-and-reuse) · [Bundled notices](notices/)
+The skeletal surfaces are adapted from *Visible Human Full-Skeleton 3D Bone Models* by Hamid Alavi and Malte Asseln (BoneHub), licensed under CC BY 4.0. The models build on the NLM Visible Human Project and the lower-extremity work by Andreassen and colleagues. Pregnancy inputs come from Perkins and Blackwell and from Haddox, Hausselle and Azoug. The interface uses locally bundled DM Sans and Instrument Serif. Font, icon and decompressor notices accompany the repository. [Sources and asset licenses](docs/models-and-sources.md#sources-and-reuse) · [Bundled notices](notices/)

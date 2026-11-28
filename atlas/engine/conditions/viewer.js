@@ -48,6 +48,7 @@ function focusViewer(on){
   invalidate();
 }
 function enterCases(){
+  rememberGuideDisclosure();
   stopPlay();demo.playing=false;inCases=true;inPregnancy=false;root.dataset.mode='conditions';
   ui['cases-button'].setAttribute('aria-pressed','true');ui['anatomy-button'].setAttribute('aria-pressed','false');ui['preg-button'].setAttribute('aria-pressed','false');
   ui['atlas-panel'].hidden=true;ui['preg-panel'].hidden=true;ui['case-panel'].hidden=false;invalidate(true);
@@ -80,6 +81,7 @@ function casePaletteLegend(c,diagram,whole,stage){
 }
 let legendKey='';
 function updateCaseControls(c,stage,reference,example){
+  updateComparisonLayout(c);
   const diagram=caseState.view==='diagram',whole=caseState.view==='whole',map=c.id==='pgp',location=internalOnly.has(c.id)&&caseState.view==='local',preg=caseState.posture==='pregnancy';
   ui['case-panel'].dataset.image=diagram?'diagram':'3d';
   for(const name of ['camera','context','guide'])ui['case-'+name+'-field'].hidden=diagram;
@@ -100,6 +102,7 @@ function updateCaseControls(c,stage,reference,example){
   else if(whole&&hasCaseDetail(c))note='The ring locates the affected region. Each inset enlarges '+(c.mode==='3d'?'the local 3D anatomy.':'the illustrated tissue section.');
   else if(!whole&&cutawayCases.has(c.id))note='Upper vertebra removed in both cutaways to reveal the modeled disc and adjacent tissues.';
   else note='Matched 3D views. Drag either model to rotate both. The control sets the illustrated change.';
+  if(ui['comparison-stage'].dataset.layout==='wipe')note='Drag the divider to reveal the reference on the left and the example on the right. '+(diagram?'This is an illustrative tissue section.':cutawayCases.has(c.id)&&!whole?'The upper vertebra is removed in both cutaways.':'Drag the anatomy away from the divider to rotate both views.');
   ui['case-note'].textContent=note;
   const caption=(diagram?diagramNames[c.mode]+', illustrative section':whole?'Whole skeleton in 3D':'Local 3D anatomy')+'. '+c.description;
   ui['case-baseline'].setAttribute('aria-label',(both?'Anterior symptom map for the pubic joint. ':'Reference anatomy. ')+caption);
@@ -248,6 +251,7 @@ function caseOrbit(panel){
   for(const evt of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(evt,e=>{if(gesture&&gesture.id===e.pointerId)gesture=null;});
 }
 function initCases(){
+  installComparisonLayout();
   const picker=ui['case-region'],directory=ui['case-directory'];
   picker.append(opt('all','All regions'));
   for(const [name,rows] of Object.entries(caseDefinitions))picker.append(opt(name,name+' ('+rows.length+')'));

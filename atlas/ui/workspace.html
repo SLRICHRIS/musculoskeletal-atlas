@@ -30,11 +30,24 @@
       <button class="quiet-action" type="button" data-focus-mode aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-maximize-2"></use></svg><span data-focus-label>Focus view</span></button>
     </div>
     <p class="cx-description" data-case-description></p>
-    <div class="comparison-stage">
-    <div class="cx-panels">
+    <div class="comparison-stage" data-comparison-stage data-layout="pair">
+    <div class="compare-bar">
+      <span class="view-kind" data-comparison-kind>Linked 3D views</span>
+      <div class="compare-options" role="group" aria-label="Comparison layout">
+        <button type="button" data-layout-pair aria-pressed="true"><i class="layout-icon paired" aria-hidden="true"></i>Side by side</button>
+        <button type="button" data-layout-wipe aria-pressed="false"><i class="layout-icon wiped" aria-hidden="true"></i>Wipe</button>
+      </div>
+    </div>
+    <div class="cx-panels" data-comparison-panels>
       <figure><figcaption data-case-reference-title>Reference</figcaption><canvas class="cx-view" data-case-baseline role="img" aria-label="Reference anatomy for the selected condition"></canvas></figure>
       <figure><figcaption data-case-caption>Condition example</figcaption><canvas class="cx-view" data-case-example role="img" aria-label="Selected condition compared with reference anatomy"></canvas></figure>
+      <div class="wipe-layer" data-wipe-layer hidden>
+        <input class="wipe-input" type="range" min="0" max="100" step="1" value="50" data-wipe-position aria-label="Wipe divider, percentage of reference visible" aria-describedby="wipe-help">
+        <div class="wipe-divider" data-wipe-grab aria-hidden="true"></div>
+        <span class="wipe-handle" data-wipe-handle aria-hidden="true">‹ ›</span>
+      </div>
     </div>
+    <p class="sr-only" id="wipe-help">Use the arrow keys to move the divider. Home shows the example and End shows the reference.</p>
     <div class="cx-legend text-small" data-case-legend></div>
     </div>
     <div class="case-console">
@@ -62,26 +75,39 @@
     </details>
   </article>
 </div>
-<div class="mode-heading skeleton-heading"><div class="breadcrumb">Anatomy</div><h1>Female skeletal atlas</h1><p>Explore the whole skeleton or select a bone to inspect its surface and orientation.</p></div>
-<div class="mode-heading pregnancy-heading"><div class="breadcrumb">Biomechanics</div><h1>Pregnancy lab</h1><p>Compare gestational posture, lumbar sections and the bending moment at the base of the spine.</p></div>
-  <div class="pa-tools">
-    <label class="ms-field"><span>Anatomical plane</span>
-      <select class="form-select" aria-label="Anatomical plane" data-guide-plane>
-        <option value="all">All three planes</option><option value="sagittal">Sagittal</option>
-        <option value="frontal">Frontal (coronal)</option><option value="transverse">Transverse (axial)</option>
-      </select>
-    </label>
-    <div class="pa-checks" role="group" aria-label="Anatomical guides">
-      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-planes checked><span class="form-check-label">Planes</span></label>
-      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-axes checked><span class="form-check-label">Rotation axes</span></label>
+<div class="mode-heading skeleton-heading"><h1>Female skeletal atlas</h1><p>Explore the whole skeleton or select a bone to inspect its surface and orientation.</p></div>
+<div class="mode-heading pregnancy-heading"><h1>Pregnancy lab</h1><p>Compare posture, lumbar anatomy and the spine-base bending moment across pregnancy.</p></div>
+  <details class="guide-panel" data-guide-panel open>
+    <summary><span>Anatomical guides</span><span class="guide-context" data-guide-context>All three planes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
+    <div class="pa-checks" role="group" aria-label="Show anatomical guides">
+      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-planes checked>Planes</label>
+      <label class="form-check"><input class="form-check-input" type="checkbox" data-show-axes checked>Rotation axes</label>
     </div>
-  </div>
-  <div class="pa-key text-small" data-guide-key aria-label="Plane and axis pairs">
-    <div class="pa-item pa-sagittal"><i aria-hidden="true"></i><div><strong>Sagittal</strong><span>Mediolateral axis · left–right</span></div></div>
-    <div class="pa-item pa-frontal"><i aria-hidden="true"></i><div><strong>Frontal (coronal)</strong><span>Anteroposterior axis · front–back</span></div></div>
-    <div class="pa-item pa-transverse"><i aria-hidden="true"></i><div><strong>Transverse (axial)</strong><span>Longitudinal axis · head–feet</span></div></div>
-  </div>
-  <div class="pa-selected text-small" data-guide-description hidden></div>
+    <fieldset class="plane-choices" data-plane-choices>
+      <legend class="sr-only">Anatomical plane</legend>
+      <label class="plane-card">
+        <input type="radio" name="anatomical-plane" value="all" checked>
+        <canvas class="plane-glyph" width="104" height="84" aria-hidden="true"></canvas>
+        <span><strong>All three</strong><small>Three orientations</small></span>
+      </label>
+      <label class="plane-card">
+        <input type="radio" name="anatomical-plane" value="sagittal">
+        <canvas class="plane-glyph" width="104" height="84" aria-hidden="true"></canvas>
+        <span><strong>Sagittal</strong><small>Mediolateral axis</small></span>
+      </label>
+      <label class="plane-card">
+        <input type="radio" name="anatomical-plane" value="frontal">
+        <canvas class="plane-glyph" width="104" height="84" aria-hidden="true"></canvas>
+        <span><strong>Frontal</strong><small>Anteroposterior axis</small></span>
+      </label>
+      <label class="plane-card">
+        <input type="radio" name="anatomical-plane" value="transverse">
+        <canvas class="plane-glyph" width="104" height="84" aria-hidden="true"></canvas>
+        <span><strong>Transverse</strong><small>Longitudinal axis</small></span>
+      </label>
+    </fieldset>
+    <p class="pa-selected text-small" data-guide-description hidden></p>
+  </details>
   <div class="fs-atlas" data-atlas-panel hidden>
     <div class="fs-fields">
       <label class="fs-field"><span>Region</span>
@@ -122,14 +148,6 @@
     </div>
   </div>
   <div data-preg-panel hidden>
-  <div class="ms-timeline">
-    <div class="ms-timebar">
-      <label for="scl-preg-week">Pregnancy week <strong class="tabular-nums" data-week-value>32</strong></label>
-      <button type="button" class="btn btn-primary" data-play>Play weeks</button>
-    </div>
-    <input class="form-range" type="range" id="scl-preg-week" min="9" max="37" step="1" value="32" data-week>
-    <div class="ms-ticks text-small text-muted" aria-hidden="true"><span>9</span><span>21</span><span>28</span><span>37 weeks</span></div>
-  </div>
   <div class="ms-modes">
     <label class="ms-field"><span>Scenario</span>
       <select class="form-select" aria-label="Scenario" data-scenario>
@@ -145,7 +163,28 @@
       </select>
     </label>
   </div>
-  <div class="ms-surfaces">
+  <div class="preg-workbench">
+    <section class="trend-card" aria-labelledby="trend-title">
+      <div class="trend-heading"><h3 id="trend-title">Bending moment by week</h3><span class="chart-unit">N·m</span></div>
+      <div class="trend-key">
+        <span class="readout-week">Settings at week <b data-series-week>32</b></span>
+        <span><i class="trend-current" aria-hidden="true"></i>Current <strong data-series-current></strong></span>
+        <span><i class="trend-pinned" aria-hidden="true"></i>Pinned <strong data-series-pinned></strong></span>
+      </div>
+      <canvas class="moment-chart" data-moment-chart role="img" aria-label="Modeled spine-base moment across pregnancy weeks 9 through 37"></canvas>
+      <div class="ms-timeline trend-timeline">
+        <div class="ms-timebar">
+          <label for="scl-preg-week">Pregnancy week <strong class="tabular-nums" data-week-value>32</strong></label>
+          <button type="button" class="btn" data-play>Play weeks</button>
+        </div>
+        <input class="form-range" type="range" id="scl-preg-week" min="9" max="37" step="1" value="32" data-week>
+      </div>
+      <details class="trend-values">
+        <summary>Values at study weeks</summary>
+        <p>Both columns use the week shown in each row. Values are signed moments in N·m.</p>
+        <table class="ms-table"><caption class="sr-only">Combined bending moments by week, in newton-metres</caption><thead><tr><th scope="col">Week</th><th scope="col">Current settings</th><th scope="col">Pinned settings</th></tr></thead><tbody data-trend-table></tbody></table>
+      </details>
+    </section>
     <div class="ms-main">
       <canvas data-scene class="ms-scene cursor-interaction" role="img" aria-label="Three-dimensional anatomy of the maternal torso and lower back"></canvas>
       <div class="ms-legend text-small">
@@ -166,19 +205,11 @@
         </label>
       </div>
     </div>
-    <div class="ms-analysis">
-      <div class="ms-section-top"><h3>Axial bone section</h3>
-        <select class="form-select" aria-label="Lumbar vertebra for the axial section" data-level><option>L1</option><option>L2</option><option selected>L3</option><option>L4</option><option>L5</option><option>L6</option></select>
-      </div>
-      <canvas data-section role="img" aria-label="Horizontal section of the lumbar spine seen from the feet"></canvas>
-      <div class="text-small text-muted ms-section-note" data-slice-note>Viewed from the feet · bone contours</div>
-      <label class="ms-slider ms-slice-slider text-small"><span>Slice offset <output data-offset-value aria-live="off">0 mm</output></span>
-        <input class="form-range" data-offset type="range" min="-6" max="6" step="1" value="0" aria-label="Axial slice offset in millimetres, positive toward the head">
-      </label>
-      <hr>
-      <h3>Spine-base bending moment</h3>
+    <section class="moment-card" aria-labelledby="moment-title">
+      <h3 id="moment-title">Spine-base bending moment</h3>
       <div class="text-small">Sagittal plane · mediolateral axis</div>
       <div class="ms-gauge"><strong class="viz-stat-value tabular-nums" data-total>7.2</strong><span>N·m</span><span class="text-small text-muted" data-direction>forward</span></div>
+      <div class="moment-change"><span>Change from pinned</span><output data-delta>+2.5 N·m</output></div>
       <table class="table table-sm ms-table">
         <caption class="sr-only">Static gravitational moments around the spine–pelvis joint, in newton-metres</caption>
         <thead><tr><th scope="col">Source</th><th scope="col">Current</th><th scope="col">Pinned</th></tr></thead>
@@ -188,8 +219,18 @@
           <tr><th scope="row">Combined</th><td data-total-now>7.2</td><td data-total-pin>4.8</td></tr>
         </tbody>
       </table>
-      <div class="ms-pin-line"><span class="text-small" data-pin-note>Pinned at week 9</span><button type="button" class="btn" data-pin>Pin current</button></div>
-    </div>
+      <div class="ms-pin-line"><span class="text-small">Pinned · <span data-pin-note>Week 9</span></span><button type="button" class="btn" data-pin>Pin current</button></div>
+    </section>
+    <section class="slice-card" aria-label="Lumbar bone section">
+      <div class="ms-section-top"><h3>Axial bone section</h3>
+        <select class="form-select" aria-label="Lumbar vertebra for the axial section" data-level><option>L1</option><option>L2</option><option selected>L3</option><option>L4</option><option>L5</option><option>L6</option></select>
+      </div>
+      <canvas data-section role="img" aria-label="Horizontal section of the lumbar spine seen from the feet"></canvas>
+      <div class="text-small text-muted ms-section-note" data-slice-note>Viewed from the feet · bone contours</div>
+      <label class="ms-slider ms-slice-slider text-small"><span>Slice offset <output data-offset-value aria-live="off">0 mm</output></span>
+        <input class="form-range" data-offset type="range" min="-6" max="6" step="1" value="0" aria-label="Axial slice offset in millimetres, positive toward the head">
+      </label>
+    </section>
   </div>
   <details class="ms-details">
     <summary>Measurements and display</summary>
@@ -197,7 +238,6 @@
       <div><dt>Standing depth at navel</dt><dd data-depth>29.9 cm</dd></div>
       <div><dt>Torso centre ahead of joint</dt><dd data-arm>2.9 cm</dd></div>
       <div><dt>Held mass ahead of joint</dt><dd data-load-arm>—</dd></div>
-      <div><dt>Difference from pinned moment</dt><dd data-delta>+2.5 N·m</dd></div>
       <div><dt>Bony opening in axial section</dt><dd data-foramen>—</dd></div>
       <div><dt>Observed navel depths at nearest visit</dt><dd data-observed>25.8–34.5 cm at 32.3 weeks</dd></div>
     </dl>

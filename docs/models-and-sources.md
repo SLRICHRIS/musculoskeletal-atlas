@@ -57,6 +57,10 @@ The torso arm is the anterior coordinate of the posed torso center of mass. The 
 
 At fixed posture and week, moving 2 kg 10 cm farther forward adds 1.96133 N·m to the held-weight and total moments. This comparison isolates the effect of reach. The load calculation includes the torso segment and held point mass. Separate limb loads, muscle recruitment, internal disc pressure, dynamic forces and personal lifting limits are outside its scope.
 
+### Comparing weeks and saved configurations
+
+The chart evaluates the same signed equation at each of the 29 integer weeks from 9 through 37 for both configurations. **Settings at week** reports both values at the selected week. The current marker follows the week slider. The pinned marker and the **Pinned** column of the component table retain the saved week. These values agree when the selected week equals the saved week. The **Values at study weeks** table samples both curves at the five labeled anchors. The plotted moments are derived from the simulator's inputs and equations. The source studies supply anthropometric and segment parameters. [Chart implementation](../atlas/engine/pregnancy/trend.js) · [Worked comparison with numerical results](interaction-design.md#read-two-pregnancy-comparisons)
+
 ## Interpreting the lumbar section
 
 The horizontal slice intersects triangles in the posed bone mesh and joins the intersection segments into contours. It is viewed from the feet. The selected lumbar level, slice offset and trunk angle determine which contours appear. The axial tissue illustrations in the condition viewer are separately drawn schematics. [Mesh intersection](../atlas/engine/pregnancy/section.js) · [Case schematics](../atlas/engine/conditions/sections.js)
@@ -69,6 +73,7 @@ The horizontal slice intersects triangles in the posed bone mesh and joins the i
 | Anthropometry | Teresa Crase Perkins and Sherri U. Blackwell, *Accommodation and Occupational Safety for Pregnant Military Personnel*, 1998. [Public report](https://archive.org/details/DTIC_ADA364792) |
 | Torso-segment parameters | A. G. Haddox, J. Hausselle and A. Azoug, *Changes in segmental mass and inertia during pregnancy: A musculoskeletal model of the pregnant woman*, 2020. [Publication](https://doi.org/10.1016/j.gaitpost.2019.12.024) |
 | DM Sans | Locally bundled typeface under the SIL Open Font License. [Notice](../notices/DM-Sans-OFL.txt) |
+| Instrument Serif | Locally bundled display typeface under the SIL Open Font License. [Upstream](https://github.com/google/fonts/tree/main/ofl/instrumentserif) · [Notice](../notices/Instrument-Serif-OFL.txt) |
 | Lucide icons | The bundled icon notice includes the Lucide and upstream Feather terms. [Notice](../notices/Lucide-LICENSE.txt) |
 | tiny-inflate | Bundled JavaScript DEFLATE decoder, MIT license. [Notice](../notices/tiny-inflate-MIT.txt) |
 
